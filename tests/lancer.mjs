@@ -1,0 +1,5 @@
+import { createServer } from 'node:http'; import { readFile } from 'node:fs/promises';
+const M = { html: 'text/html', css: 'text/css', js: 'text/javascript', json: 'application/json', svg: 'image/svg+xml', png: 'image/png', woff2: 'font/woff2', webmanifest: 'application/manifest+json' };
+/* Petit serveur local pour les tests. */
+export const servir = (racine = '.') => new Promise((ok) => { const s = createServer(async (q, r) => { if (s.coupe) return q.socket.destroy(); let f = decodeURIComponent(q.url.split('?')[0]); if (f.endsWith('/')) f += 'index.html'; if (f === '/cadre') return r.writeHead(200, { 'content-type': 'text/html' }).end('<iframe src="/" width=400 height=600></iframe>'); try { const d = await readFile(racine + f); r.writeHead(200, { 'content-type': M[f.split('.').pop()] ?? 'text/plain' }).end(d); } catch { r.writeHead(404).end(); } }).listen(0, () => { s.adresse = `http://localhost:${s.address().port}`; ok(s); }); });
+export const navigateur = async (pw) => { const m = await import(pw); return (m.default ?? m).chromium.launch({ channel: 'chrome' }); };

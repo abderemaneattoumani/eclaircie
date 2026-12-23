@@ -1,44 +1,31 @@
-# Application Météo Interactive 🌤️
+# Éclaircie
 
-Bienvenue sur ce projet d'application météo interactive ! Cette application permet de rechercher et afficher les informations météorologiques en temps réel pour n'importe quelle ville, avec des suggestions de saisie et une carte interactive.
+La météo sous le vrai ciel de votre ville. Faites glisser la journée : le soleil se déplace, la nuit tombe, la pluie arrive.
 
-## 💻 Description
+**[Ouvrir Éclaircie](https://abderemaneattoumani.github.io/eclaircie/)**
 
-Ce projet propose une interface utilisateur responsive pour la météo, intégrant l'API OpenWeather. L'application affiche les informations principales comme la température, l'humidité, la vitesse du vent et les conditions générales de manière claire et intuitive. Une carte dynamique générée avec Leaflet permet de visualiser la localisation de chaque ville recherchée. 
+## Ce que l'application fait
 
-## 🚀 Fonctionnalités
+- Une phrase dit l'essentiel : « La pluie s'arrête vers 14 h. »
+- Le ciel est calculé, pas filmé : la position du soleil vient de l'heure et du lieu, les nuages et la pluie viennent des mesures.
+- Dix jours de prévisions, et huit mesures expliquées avec des mots simples.
+- Français ou anglais, °C ou °F, téléphone ou ordinateur. Les dernières mesures restent lisibles sans connexion.
 
-- **Recherche de ville** : Saisie intuitive avec suggestions de villes correspondantes.
-- **Données météo en temps réel** : Affichage des informations météorologiques actuelles pour la ville choisie (température, humidité, vent, etc.).
-- **Carte interactive** : Affichage de la localisation de la ville sur une carte Leaflet, avec un marqueur et les conditions actuelles.
-- **Pop-ups et alertes dynamiques** : Notification dynamique en cas d'erreur (ville introuvable, erreur de connexion, etc.).
+## Ce que ce projet m'a appris
 
-## 🛠️ Technologies utilisées
+La première version (2024) avait une clé d'accès écrite dans le code, visible par tous. J'ai refait l'application avec un service qui n'en demande pas : [Open-Meteo](https://open-meteo.com/). Il n'y a plus de secret à voler.
 
-- **HTML5** : Structure de l'application
-- **CSS3 avec TailwindCSS** : Mise en page, styles, et design responsive
-- **JavaScript** : Gestion de la logique d'affichage météo, suggestions, et interactions utilisateurs
-- **API OpenWeather** : Récupération des données météorologiques en temps réel
-- **Leaflet.js** : Affichage de la carte interactive avec marqueur de localisation
+- La position est arrondie au kilomètre avant d'être envoyée, et rien d'autre n'est transmis.
+- La page ne peut parler qu'aux trois adresses d'Open-Meteo.
+- Toutes les mesures reçues sont contrôlées avant d'être affichées.
 
-## 💡 Installation
+## Comment c'est fait
 
-1. Clonez ce repository sur votre machine locale :
-   ```bash
-   git clone https://github.com/abderemaneattoumanidev/weatherapp.git
-   
-2. Ouvrez le dossier du projet et lancez index.html dans votre navigateur pour visualiser le formulaire d'authentification et tester les fonctionnalités en local.
+JavaScript sans bibliothèque et WebGL pour le ciel. `js/moteur.js` contient les règles, `js/ciel.js` le dessin, `js/page.js` l'affichage.
 
-## 🔧 Développement
-Si vous souhaitez contribuer ou modifier ce projet, vous pouvez suivre ces étapes :
+```
+node --test tests/moteur.test.mjs
+node tests/page.test.mjs <adresse de playwright-core>
+```
 
-1. Forkez le repository.
-2. Clonez votre fork localement :
-   ```bash
-   git clone https://github.com/abderemaneattoumanidev/weatherapp.git
-4. Créez une nouvelle branche pour vos modifications :
-git checkout -b ma-branche
-5. Faites vos modifications et testez-les.
-6. Soumettez une Pull Request pour proposer vos changements.
-
-Merci d'avoir découvert ce projet ! J'espère qu'il vous sera utile pour comprendre et explorer les données météorologiques en temps réel.
+Mesures : Open-Meteo.com, licence CC BY 4.0. Code sous licence MIT.

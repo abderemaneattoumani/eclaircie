@@ -1,0 +1,2 @@
+{ "name": "Éclaircie", "short_name": "Éclaircie", "lang": "fr", "start_url": "./", "scope": "./", "display": "standalone", "background_color": "#14325c", "theme_color": "#14325c",
+  "icons": [{ "src": "icones/icone.svg", "sizes": "any", "type": "image/svg+xml" }, { "src": "icones/icone-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }] }
